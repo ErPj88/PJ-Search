@@ -170,7 +170,7 @@ async function fetchOverpass(q) {
 
   throw new Error('Tutti i server Overpass hanno fallito: ' + errors.join(' | '));
 }
-}$('findBtn').onclick=()=>{
+$('findBtn').onclick=()=>{
  const keys=selected();if(!keys.length){setStatus('Seleziona almeno una tipologia di locale.');return}
  if(!navigator.geolocation){setStatus('Geolocalizzazione non supportata dal browser.');return}
  $('findBtn').disabled=true;setStatus('Rilevamento posizione GPS…');
