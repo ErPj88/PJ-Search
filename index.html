@@ -139,7 +139,7 @@ async function fetchOverpass(q) {
       if (!res.ok) {
         throw Error(
           'HTTP ' + res.status + ': ' +
-          responseText.slice(0, 500)
+          responseText.slice(0, 2000)
         );
       }
 
