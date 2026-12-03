@@ -115,7 +115,18 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function setStatus(t){$('searchStatus').textContent=t}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='clients')renderClients();if(b.dataset.tab==='dashboard')renderDashboard()});
 function selected(){return [...document.querySelectorAll('#categories input:checked')].map(x=>x.value)}
-function queryFor(lat,lon,r,keys){let q='[out:json][timeout:25];(';for(const k of keys)q+='node(around:'+r+','+lat+','+lon+')'+categories[k].filter+';way(around:'+r+','+lat+','+lon+')'+categories[k].filter+';relation(around:'+r+','+lat+','+lon+')'+categories[k].filter+';';return q+')out tags center;'}
+
+function queryFor(lat,lon,r,keys) {
+  let q = '[out:json][timeout:25];(';
+
+  for (const k of keys) {
+    q += 'node(around:' + r + ',' + lat + ',' + lon + ')' + categories[k].filter + ';';
+    q += 'way(around:' + r + ',' + lat + ',' + lon + ')' + categories[k].filter + ';';
+    q += 'relation(around:' + r + ',' + lat + ',' + lon + ')' + categories[k].filter + ';';
+  }
+
+  return q + ');out center tags;';
+}
 function distance(a,b,c,d){const R=6371000,rad=x=>x*Math.PI/180,dl=rad(c-a),dn=rad(d-b);let h=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 async function fetchOverpass(q) {
   let lastError;
