@@ -1,1 +1,11 @@
-{"name":"Giro Clienti","short_name":"Giro Clienti","start_url":"./index.html","display":"standalone","background_color":"#f4f7f6","theme_color":"#123c35","description":"Ricerca locali e taccuino commerciale"}
+{
+  "name": "PJ SEARCH",
+  "short_name": "PJ SEARCH",
+  "description": "Ricerca locali e gestione clienti",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f6",
+  "theme_color": "#641d2d",
+  "icons": []
+}

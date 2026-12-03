@@ -1,82 +1,144 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c35"><link rel="manifest" href="manifest.json">
-<title>Giro Clienti</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#641d2d">
+<meta name="description" content="PJ SEARCH - ricerca locali e gestione clienti">
+<link rel="manifest" href="manifest.json">
+<title>PJ SEARCH</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172321;background:#f4f7f6}*{box-sizing:border-box}body{margin:0}header{background:#123c35;color:white;padding:20px 16px 16px}h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#d4e6e1;font-size:.92rem}.wrap{max-width:760px;margin:auto;padding:14px}.panel,.client{background:white;border:1px solid #dce5e2;border-radius:14px;padding:14px;margin-bottom:12px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.btn{border:0;border-radius:10px;padding:12px 14px;background:#176b5b;color:white;font-weight:650;font-size:.95rem;cursor:pointer}.btn.alt{background:#e5efec;color:#17463c}.btn.warn{background:#fff0e8;color:#8a371b}.field{width:100%;padding:11px;border:1px solid #cbd8d4;border-radius:9px;font:inherit;background:white;margin:5px 0 10px}label{font-size:.84rem;font-weight:650;color:#38534c}small,.muted{color:#61736d}.client h3{margin:0 0 5px;font-size:1.05rem}.client p{margin:5px 0}.pill{display:inline-block;background:#e8f2ef;border-radius:20px;padding:3px 8px;font-size:.78rem;color:#24574b}.hidden{display:none}.sectiontitle{font-size:1.05rem;margin:18px 0 10px}.status{font-size:.85rem;color:#47665c}.notice{font-size:.88rem;background:#fff7df;padding:10px;border-radius:9px;color:#664f14}a{color:#176b5b}footer{text-align:center;color:#72817c;font-size:.8rem;padding:10px}
-</style></head>
+:root{--wine:#641d2d;--wine2:#7b293b;--ruby:#a94a5b;--pale:#f7edef;--ink:#272326;--muted:#777176;--line:#eadde0;--white:#fff;--bg:#f8f6f6;--green:#287a58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#531827,#76283b);color:white;padding:22px 18px 20px;border-radius:0 0 24px 24px;box-shadow:0 5px 18px #3a17221c}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:2px;font-size:23px}.brand span{color:#e6aab4}.sub{color:#f0dce0;font-size:12px;margin-top:3px}
+.pill{border:1px solid #ffffff55;border-radius:20px;padding:6px 10px;font-size:11px;color:#fff}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 15px}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 6px;font-weight:700;color:var(--muted)}
+.tab.active{background:var(--wine);color:white;border-color:var(--wine)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #3a172208}
+h2{font-size:17px;margin:0 0 12px;color:var(--wine)}h3{font-size:14px;margin:0 0 8px}
+label{display:block;font-size:12px;font-weight:700;color:#5d555a;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfd4d7;border-radius:10px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--wine);color:white;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--wine)}button.ghost{background:#f1eeee;color:#4b4549}button.danger{background:#f8e8eb;color:#8d263b}
+button:disabled{opacity:.5}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.check{display:flex;align-items:center;gap:8px;padding:9px;background:#faf7f8;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.check input{width:auto;margin:0;accent-color:var(--wine)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#fbf6f7;border:1px solid var(--line);padding:12px;border-radius:13px}.stat b{font-size:22px;color:var(--wine);display:block}.stat span{font-size:11px;color:var(--muted)}
+.result{padding:13px 0;border-top:1px solid var(--line)}.result:first-child{border-top:0}.result-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.result strong{display:block;font-size:15px}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;background:var(--pale);color:var(--wine);font-size:10px;padding:4px 7px;border-radius:20px;margin:5px 4px 0 0}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#f8f1f2;color:#68404a;font-size:12px;margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}
+footer{text-align:center;color:#aaa1a5;font-size:10px;padding:20px}
+@media(min-width:600px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
 <body>
-<header><h1>Giro Clienti</h1><p>Il tuo taccuino commerciale con ricerca GPS</p></header>
-<main class="wrap">
-<section class="panel">
-<div class="row"><button class="btn" id="locate">📍 Trova locali vicino a me</button><button class="btn alt" id="add">＋ Aggiungi cliente</button></div>
-<label for="radius">Raggio di ricerca</label><select class="field" id="radius"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select>
-<label for="filter">Filtra i risultati</label><input class="field" id="filter" placeholder="Nome, indirizzo o categoria">
-<div id="msg" class="muted" aria-live="polite">Premi “Trova locali vicino a me” per iniziare. Consenti l'accesso alla posizione.</div>
+<header><div class="top"><div><div class="brand">PJ <span>SEARCH</span></div><div class="sub">Ricerca locali · Gestione clienti</div></div><div class="pill">AREA COMMERCIALE</div></div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="search">Cerca locali</button>
+<button class="tab" data-tab="clients">Clienti</button>
+<button class="tab" data-tab="dashboard">Dashboard</button>
+</nav>
+<section id="search" class="view">
+<div class="panel">
+<h2>Trova nuovi locali</h2>
+<div class="row"><div><label for="radius">Raggio di ricerca</label><select id="radius"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select></div><div><label for="sort">Ordina risultati</label><select id="sort"><option value="distance">Distanza</option><option value="name">Nome</option></select></div></div>
+<label>Tipologie di attività (puoi selezionarne più di una)</label>
+<div class="filters" id="categories">
+<label class="check"><input type="checkbox" value="bar" checked> Bar e caffè</label>
+<label class="check"><input type="checkbox" value="restaurant" checked> Ristoranti</label>
+<label class="check"><input type="checkbox" value="pizzeria" checked> Pizzerie</label>
+<label class="check"><input type="checkbox" value="pub" checked> Pub e birrerie</label>
+<label class="check"><input type="checkbox" value="wine" checked> Enoteche</label>
+<label class="check"><input type="checkbox" value="beach"> Stabilimenti balneari</label>
+<label class="check"><input type="checkbox" value="night"> Discoteche e locali</label>
+<label class="check"><input type="checkbox" value="hotel"> Hotel e alberghi</label>
+<label class="check"><input type="checkbox" value="grocery"> Alimentari e minimarket</label>
+</div>
+<div class="actions"><button id="findBtn">⌖ Cerca vicino a me</button><button class="secondary" id="clearBtn">Azzera filtri</button></div>
+<div id="searchStatus" class="notice">Attiva la posizione GPS e seleziona le categorie da cercare.</div>
+</div>
+<div class="panel"><div class="row"><h2 style="margin:0">Risultati</h2><span class="small" id="resultCount">0 locali</span></div><div id="results" class="empty">Nessuna ricerca effettuata.</div></div>
 </section>
-<section id="editor" class="panel hidden">
-<h2 class="sectiontitle" id="editorTitle">Nuovo cliente</h2>
-<form id="clientForm">
-<input type="hidden" id="clientId">
-<label>Nome del locale *</label><input class="field" id="name" required>
-<label>Indirizzo</label><input class="field" id="address">
-<label>Telefono</label><input class="field" id="phone" inputmode="tel">
-<label>Nome referente / titolare</label><input class="field" id="contact">
-<label>Stato</label><select class="field" id="status"><option>Da visitare</option><option>Contattato</option><option>Cliente acquisito</option><option>Non interessato</option></select>
-<label>Prodotti di interesse</label><input class="field" id="products" placeholder="Es. birra alla spina, gin, bibite">
-<label>Prossimo contatto</label><input class="field" id="nextDate" type="date">
-<label>Appunti commerciali</label><textarea class="field" id="notes" rows="4" placeholder="Es. fornitore attuale, prezzi, quantità, preferenze…"></textarea>
-<div class="row"><button class="btn" type="submit">Salva scheda</button><button class="btn alt" type="button" id="cancel">Annulla</button></div>
-</form>
+<section id="clients" class="view hidden">
+<div class="panel"><h2>Archivio clienti</h2><input id="clientSearch" placeholder="Cerca per nome, attività o telefono…"><div id="clientList" style="margin-top:10px"></div></div>
+<div class="panel hidden" id="clientFormPanel">
+<h2 id="formTitle">Nuova scheda cliente</h2><input type="hidden" id="clientId">
+<label>Nome attività *</label><input id="cName" placeholder="Nome del locale">
+<label>Referente / titolare</label><input id="cContact" placeholder="Nome e cognome">
+<label>Telefono</label><input id="cPhone" type="tel" placeholder="Numero di telefono">
+<label>Indirizzo</label><input id="cAddress" placeholder="Indirizzo">
+<label>Prodotti di interesse / venduti</label><input id="cProducts" placeholder="Birra, spirits, soft drink…">
+<label>Stato</label><select id="cStatus"><option value="Da visitare">Da visitare</option><option value="Contattato">Contattato</option><option value="Acquisito">Acquisito</option><option value="Non interessato">Non interessato</option></select>
+<label>Prossimo contatto / visita</label><input id="cNext" type="date">
+<label>Note commerciali</label><textarea id="cNotes" placeholder="Appunti, esigenze, condizioni, ordini…"></textarea>
+<div class="actions"><button id="saveClient">Salva scheda</button><button class="secondary" id="cancelEdit">Annulla</button></div>
+</div>
 </section>
-<h2 class="sectiontitle">Clienti e locali <span id="count" class="muted"></span></h2>
-<div id="list"></div>
-<footer>I dati delle schede restano in questo browser sul dispositivo. Fai esportazioni di backup regolari.</footer>
+<section id="dashboard" class="view hidden">
+<div class="panel"><h2>Riepilogo commerciale</h2><div class="stats">
+<div class="stat"><b id="mFound">0</b><span>Locali nell'ultima ricerca</span></div>
+<div class="stat"><b id="mSaved">0</b><span>Schede archiviate</span></div>
+<div class="stat"><b id="mAcquired">0</b><span>Clienti acquisiti</span></div>
+<div class="stat"><b id="mFollow">0</b><span>Prossimi contatti</span></div>
+</div></div>
+<div class="panel"><h2>Prossime visite</h2><div id="upcoming" class="empty">Nessuna visita programmata.</div></div>
+</section>
+<footer>PJ SEARCH · I dati delle schede sono salvati su questo dispositivo.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let clients=JSON.parse(localStorage.getItem('giro-clienti-v1')||'[]');
-let found=[], lastPosition=null;
-const save=()=>localStorage.setItem('giro-clienti-v1',JSON.stringify(clients));
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showMsg(t){$('msg').textContent=t}
-function render(){
- const q=$('filter').value.toLowerCase();
- const all=[...found.map(x=>({...x,source:'found'})),...clients.map(x=>({...x,source:'saved'}))];
- const uniq=new Map();all.forEach(x=>{const key=x.source==='saved'?'s'+x.id:'o'+(x.osm||x.name+x.address);uniq.set(key,x)});
- const rows=[...uniq.values()].filter(x=>(x.name+' '+x.address+' '+x.category+' '+x.status).toLowerCase().includes(q));
- $('count').textContent='('+rows.length+')';
- $('list').innerHTML=rows.length?rows.map(x=>`<article class="client"><div class="row" style="align-items:start"><div><h3>${esc(x.name)}</h3><p class="muted">${esc(x.category||'Locale')} · ${esc(x.address||'Indirizzo non disponibile')}</p>${x.distance!=null?`<span class="pill">${x.distance.toFixed(1)} km</span>`:''} ${x.status?`<span class="pill">${esc(x.status)}</span>`:''}</div><button class="btn alt" onclick="${x.source==='saved'?'editClient':'saveFound'}('${esc(String(x.id||x.osm))}')">${x.source==='saved'?'Apri scheda':'＋ Salva'}</button></div>${x.notes?`<p>${esc(x.notes)}</p>`:''}${x.phone?`<p>☎ ${esc(x.phone)}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" onclick="navigate('${esc(x.address||'')}')">Indicazioni</button>${x.source==='saved'?`<button class="btn alt" onclick="editClient('${esc(String(x.id))}')">Modifica</button>`:''}</div></article>`).join(''):'<p class="muted">Nessun risultato. Prova una ricerca GPS o aggiungi un cliente.</p>';
-}
-function openEditor(x={}){
- $('editor').classList.remove('hidden');$('editorTitle').textContent=x.id?'Scheda cliente':'Nuovo cliente';
- ['clientId','name','address','phone','contact','status','products','nextDate','notes'].forEach((id,i)=>$(id).value=[x.id||'',x.name||'',x.address||'',x.phone||'',x.contact||'',x.status||'Da visitare',x.products||'',x.nextDate||'',x.notes||''][i]);
- $('editor').scrollIntoView({behavior:'smooth'});
-}
-$('add').onclick=()=>openEditor();$('cancel').onclick=()=>$('editor').classList.add('hidden');
-$('clientForm').onsubmit=e=>{e.preventDefault();const x={id:$('clientId').value||String(Date.now()),name:$('name').value.trim(),address:$('address').value.trim(),phone:$('phone').value.trim(),contact:$('contact').value.trim(),status:$('status').value,products:$('products').value.trim(),nextDate:$('nextDate').value,notes:$('notes').value.trim()};const i=clients.findIndex(c=>c.id===x.id);if(i>=0)clients[i]=x;else clients.unshift(x);save();$('editor').classList.add('hidden');render();showMsg('Scheda salvata sul dispositivo.');};
-window.editClient=id=>{const x=clients.find(c=>c.id===id);if(x)openEditor(x)};
-window.saveFound=id=>{const x=found.find(c=>String(c.osm)===id);if(x){const exists=clients.find(c=>c.osm===x.osm);if(exists){editClient(exists.id);return}openEditor({...x,id:'',status:'Da visitare'});$('address').value=x.address||''}};
-window.navigate=address=>{if(address)window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address),'_blank')};
-$('filter').oninput=render;
-$('locate').onclick=()=>{
- if(!navigator.geolocation){showMsg('Il browser non supporta la geolocalizzazione.');return}
- showMsg('Rilevo la posizione…');
- navigator.geolocation.getCurrentPosition(async pos=>{
-  lastPosition=pos.coords;const r=Number($('radius').value),lat=pos.coords.latitude,lon=pos.coords.longitude;
-  const query=`[out:json][timeout:25];(node["amenity"~"^(bar|pub|restaurant|fast_food|cafe|biergarten|ice_cream)$"](around:${r},${lat},${lon});way["amenity"~"^(bar|pub|restaurant|fast_food|cafe|biergarten|ice_cream)$"](around:${r},${lat},${lon});relation["amenity"~"^(bar|pub|restaurant|fast_food|cafe|biergarten|ice_cream)$"](around:${r},${lat},${lon}););out center tags;`;
-  try{
-   const response=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query));
-   if(!response.ok)throw Error('Servizio temporaneamente non disponibile');
-   const data=await response.json();found=data.elements.map(e=>{const t=e.tags||{},la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;const d=la!=null?distance(lat,lon,la,lo):null;return {osm:e.type+'/'+e.id,name:t.name||t.brand||category(t.amenity),category:category(t.amenity),address:[t['addr:street'],t['addr:housenumber'],t['addr:city']].filter(Boolean).join(' ')||'Indirizzo da verificare sulla mappa',distance:d}}).sort((a,b)=>(a.distance??999)-(b.distance??999));
-   showMsg(`Trovati ${found.length} locali censiti entro ${r/1000} km. I dati possono essere incompleti.`);render();
-  }catch(err){showMsg('Ricerca non riuscita: controlla la connessione e riprova. '+err.message)}
- },err=>showMsg('Posizione non disponibile. Attiva il GPS e consenti l’accesso al browser.'),{enableHighAccuracy:true,timeout:15000});
+const DB='pj_search_clients_v2';
+let clients=JSON.parse(localStorage.getItem(DB)||'[]'), found=[], lastPosition=null;
+const categories={
+bar:{name:'Bar e caffè',filter:'["amenity"~"bar|cafe"]'},
+restaurant:{name:'Ristoranti',filter:'["amenity"="restaurant"]'},
+pizzeria:{name:'Pizzerie',filter:'["cuisine"~"pizza",i]'},
+pub:{name:'Pub e birrerie',filter:'["amenity"="pub"]'},
+wine:{name:'Enoteche',filter:'["shop"="wine"]'},
+beach:{name:'Stabilimenti balneari',filter:'["leisure"="beach_resort"]'},
+night:{name:'Discoteche e locali',filter:'["amenity"~"nightclub|events_venue"]'},
+hotel:{name:'Hotel e alberghi',filter:'["tourism"~"hotel|motel|guest_house"]'},
+grocery:{name:'Alimentari e minimarket',filter:'["shop"~"convenience|supermarket|greengrocer"]'}
 };
-function category(a){return ({bar:'Bar',pub:'Pub',restaurant:'Ristorante',fast_food:'Ristorante / fast food',cafe:'Caffè',biergarten:'Birreria all’aperto',ice_cream:'Gelateria'})[a]||'Locale'}
-function distance(a,b,c,d){const rad=x=>x*Math.PI/180;const q=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+function saveDB(){localStorage.setItem(DB,JSON.stringify(clients));renderClients();renderDashboard()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(t){$('searchStatus').textContent=t}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='clients')renderClients();if(b.dataset.tab==='dashboard')renderDashboard()});
+function selected(){return [...document.querySelectorAll('#categories input:checked')].map(x=>x.value)}
+function queryFor(lat,lon,r,keys){let q='[out:json][timeout:25];(';for(const k of keys)q+='node(around:'+r+','+lat+','+lon+')'+categories[k].filter+';way(around:'+r+','+lat+','+lon+')'+categories[k].filter+';relation(around:'+r+','+lat+','+lon+')'+categories[k].filter+';';return q+')out center tags;'}
+function distance(a,b,c,d){const R=6371000,rad=x=>x*Math.PI/180,dl=rad(c-a),dn=rad(d-b);let h=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+async function fetchOverpass(q){let last;for(const url of endpoints){try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),28000);const res=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},signal:ctrl.signal});clearTimeout(timer);if(!res.ok)throw Error('HTTP '+res.status);return await res.json()}catch(e){last=e}}throw last||Error('Servizio non raggiungibile')}
+$('findBtn').onclick=()=>{
+ const keys=selected();if(!keys.length){setStatus('Seleziona almeno una tipologia di locale.');return}
+ if(!navigator.geolocation){setStatus('Geolocalizzazione non supportata dal browser.');return}
+ $('findBtn').disabled=true;setStatus('Rilevamento posizione GPS…');
+ navigator.geolocation.getCurrentPosition(async pos=>{try{lastPosition={lat:pos.coords.latitude,lon:pos.coords.longitude};setStatus('Ricerca dei locali in corso…');const data=await fetchOverpass(queryFor(lastPosition.lat,lastPosition.lon,+$('radius').value,keys));const seen=new Set();found=data.elements.map(e=>{let lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;if(lat==null||lon==null)return null;let t=e.tags||{},name=t.name||t.brand||t.operator||'Attività senza nome',id=e.type+'/'+e.id;return {id,name,lat,lon,tags:t,dist:distance(lastPosition.lat,lastPosition.lon,lat,lon)}}).filter(x=>x&&!seen.has(x.id)&&seen.add(x.id));
+ found=found.filter(x=>!clients.some(c=>c.osmId===x.id));renderResults();setStatus('Ricerca completata. Trovati '+found.length+' locali non ancora presenti in archivio.');$('mFound').textContent=found.length;
+ }catch(e){setStatus('Non è stato possibile completare la ricerca. Controlla la connessione e riprova. ('+e.message+')')}finally{$('findBtn').disabled=false}},e=>{$('findBtn').disabled=false;setStatus(e.code===1?'Permetti l’accesso alla posizione GPS nelle impostazioni del browser.':'Posizione non disponibile. Attiva il GPS e riprova.')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})
+};
+function typeName(t){if(t.amenity==='restaurant')return t.cuisine?.includes('pizza')?'Pizzeria':'Ristorante';if(t.amenity==='pub')return 'Pub / birreria';if(t.amenity==='bar'||t.amenity==='cafe')return 'Bar / caffè';if(t.shop==='wine')return 'Enoteca';if(t.leisure==='beach_resort')return 'Stabilimento balneare';if(t.amenity==='nightclub')return 'Locale notturno';if(t.tourism)return 'Hotel / albergo';if(t.shop)return 'Alimentari / minimarket';return 'Locale'}
+function renderResults(){let a=found.slice();if($('sort').value==='name')a.sort((x,y)=>x.name.localeCompare(y.name));else a.sort((x,y)=>x.dist-y.dist);$('resultCount').textContent=a.length+' locali';$('results').className='';$('results').innerHTML=a.length?a.map((x,i)=>`<div class="result"><div class="result-head"><div><strong>${esc(x.name)}</strong><div class="meta">${esc(typeName(x.tags))} · ${x.dist<1000?Math.round(x.dist)+' m':(x.dist/1000).toFixed(1)+' km'}</div><div class="meta">${esc([x.tags['addr:street'],x.tags['addr:housenumber'],x.tags['addr:city']].filter(Boolean).join(' '))}</div></div><button class="fit" onclick="addFromResult(${i})">+ Salva</button></div><div class="actions"><button class="secondary" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}','_blank')">Indicazioni</button></div></div>`).join(''):'<div class="empty">Nessun nuovo locale trovato. Prova ad ampliare il raggio o cambiare filtri.</div>'}
+window.addFromResult=i=>{let x=found[i];$('clientFormPanel').classList.remove('hidden');$('formTitle').textContent='Salva nuovo locale';$('clientId').value='';$('cName').value=x.name;$('cContact').value='';$('cPhone').value=x.tags.phone||x.tags['contact:phone']||'';$('cAddress').value=[x.tags['addr:street'],x.tags['addr:housenumber'],x.tags['addr:city']].filter(Boolean).join(' ');$('cProducts').value='';$('cStatus').value='Da visitare';$('cNext').value='';$('cNotes').value='';$('saveClient').dataset.osmid=x.id;document.querySelector('[data-tab="clients"]').click();$('clientFormPanel').scrollIntoView({behavior:'smooth'})};
+function openNew(){ $('clientFormPanel').classList.remove('hidden');$('formTitle').textContent='Nuova scheda cliente';['clientId','cName','cContact','cPhone','cAddress','cProducts','cNext','cNotes'].forEach(id=>$(id).value='');$('cStatus').value='Da visitare';delete $('saveClient').dataset.osmid}
+$('saveClient').onclick=()=>{let name=$('cName').value.trim();if(!name){alert('Inserisci il nome dell’attività.');return}let id=$('clientId').value,old=clients.find(c=>c.id===id);let item={id:id||String(Date.now()),name,contact:$('cContact').value,phone:$('cPhone').value,address:$('cAddress').value,products:$('cProducts').value,status:$('cStatus').value,next:$('cNext').value,notes:$('cNotes').value,osmId:$('saveClient').dataset.osmid||old?.osmId||''};if(old)Object.assign(old,item);else clients.push(item);saveDB();$('clientFormPanel').classList.add('hidden');document.querySelector('[data-tab="clients"]').click()};
+$('cancelEdit').onclick=()=>$('clientFormPanel').classList.add('hidden');
+function renderClients(){let term=$('clientSearch').value.toLowerCase(),a=clients.filter(c=>[c.name,c.contact,c.phone,c.address].join(' ').toLowerCase().includes(term));$('clientList').innerHTML=a.length?a.map(c=>`<div class="result"><div class="result-head"><div><strong>${esc(c.name)}</strong><div class="meta">${esc(c.contact)} ${c.phone?'· '+esc(c.phone):''}</div><span class="tag">${esc(c.status)}</span>${c.next?'<span class="tag">Visita: '+esc(c.next)+'</span>':''}</div><button class="secondary fit" onclick="editClient('${c.id}')">Modifica</button></div><div class="meta">${esc(c.address)} ${c.products?'· '+esc(c.products):''}</div>${c.notes?'<div class="small">'+esc(c.notes)+'</div>':''}</div>`).join(''):'<div class="empty">Nessuna scheda cliente. Puoi aggiungerne una manualmente.</div>'}
+window.editClient=id=>{let c=clients.find(x=>x.id===id);if(!c)return;$('clientFormPanel').classList.remove('hidden');$('formTitle').textContent='Modifica scheda cliente';$('clientId').value=c.id;$('cName').value=c.name;$('cContact').value=c.contact;$('cPhone').value=c.phone;$('cAddress').value=c.address;$('cProducts').value=c.products;$('cStatus').value=c.status;$('cNext').value=c.next;$('cNotes').value=c.notes;delete $('saveClient').dataset.osmid;$('clientFormPanel').scrollIntoView({behavior:'smooth'})};
+$('clientSearch').oninput=renderClients;
+function renderDashboard(){$('mSaved').textContent=clients.length;$('mAcquired').textContent=clients.filter(c=>c.status==='Acquisito').length;$('mFollow').textContent=clients.filter(c=>c.next&&c.next>=new Date().toISOString().slice(0,10)).length;let up=clients.filter(c=>c.next).sort((a,b)=>a.next.localeCompare(b.next));$('upcoming').innerHTML=up.length?up.map(c=>`<div class="result"><strong>${esc(c.name)}</strong><div class="meta">${esc(c.next)} · ${esc(c.status)}</div></div>`).join(''):'<div class="empty">Nessuna visita programmata.</div>'}
+$('clearBtn').onclick=()=>{document.querySelectorAll('#categories input').forEach(x=>x.checked=false);$('radius').value='3000';setStatus('Filtri azzerati. Seleziona le categorie da cercare.')};
+$('sort').onchange=renderResults;
+renderClients();renderDashboard();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
