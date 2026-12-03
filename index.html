@@ -154,7 +154,10 @@ async function fetchOverpass(q) {
         );
       }
 
-      return JSON.parse(responseText);
+      if (!responseText.trim().startsWith('{')) {
+  throw new Error('Il server ha restituito una risposta non valida: ' + responseText.slice(-1200));
+}
+return JSON.parse(responseText);
 
     } catch (e) {
       lastError = e;
