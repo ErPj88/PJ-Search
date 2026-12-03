@@ -109,7 +109,11 @@ night:{name:'Discoteche e locali',filter:'["amenity"~"nightclub|events_venue"]'}
 hotel:{name:'Hotel e alberghi',filter:'["tourism"~"hotel|motel|guest_house"]'},
 grocery:{name:'Alimentari e minimarket',filter:'["shop"~"convenience|supermarket|greengrocer"]'}
 };
-const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const endpoints = [
+  'https://overpass.private.coffee/api/interpreter',
+  'https://maps.vk.com/osm/tools/overpass/api/interpreter',
+  'https://overpass-api.de/api/interpreter'
+];
 function saveDB(){localStorage.setItem(DB,JSON.stringify(clients));renderClients();renderDashboard()}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setStatus(t){$('searchStatus').textContent=t}
